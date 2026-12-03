@@ -34,7 +34,7 @@ jobs:
 {{- end }}
       # Catch unknown keys, missing files and invalid manifests before the dry run.
       - name: "Validate updatecli configuration"
-        run: "updatecli compose validate"
+        run: "updatecli compose validate{{ if .strictValidation }} --strict{{ end }}"
         env:
           # This step is executed in untrusted context. We use a token with minimal permissions.
 {{- if .giteaAuth }}
@@ -44,7 +44,7 @@ jobs:
           UPDATECLI_GITHUB_TOKEN: {{ "${{ secrets.GITHUB_TOKEN }}" }}
 {{- end }}
       - name: "Test updatecli in dry-run mode"
-        run: "updatecli compose diff"
+        run: "updatecli compose diff --disable-changelog"
         env:
           # This step is executed in untrusted context. We use a token with minimal permissions.
 {{- if .giteaAuth }}
