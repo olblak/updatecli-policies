@@ -14,7 +14,7 @@ It installs:
 | File | Trigger | What it does |
 | --- | --- | --- |
 | `.github/workflows/updatecli.yaml` | `release`, `workflow_dispatch`, `schedule` | `updatecli compose apply` — opens pull requests |
-| `.github/workflows/updatecli_test.yaml` | `pull_request` | `updatecli compose diff` — read-only dry run |
+| `.github/workflows/updatecli_test.yaml` | `pull_request` | `updatecli compose validate`, then `updatecli compose diff` — read-only dry run |
 | `.github/workflows/updatecli_update.yaml` | `workflow_dispatch`, `push` to main, `schedule` | `updatecli compose apply` over a job matrix — refreshes pull requests that already exist |
 
 Every `uses:` is pinned to a commit digest with the human-readable tag kept as a trailing
